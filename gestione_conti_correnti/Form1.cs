@@ -2,17 +2,20 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TreeView;
 
 namespace gestione_conti_correnti
 {
     public partial class Form1 : Form
     {
+        
         struct identita
         {
             public string nome;
@@ -20,8 +23,8 @@ namespace gestione_conti_correnti
         }
 
         identita[] persone = new identita[7];
-            
 
+        int indice = -1;
         string[] numero = new string[] { "11264", "99780", "00342", "03419", "34562", "09887", "02341" };
         int[] saldo = new int[] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
 
@@ -64,18 +67,18 @@ namespace gestione_conti_correnti
             }
             
         }
-
+        
         private void btn_n1_Click(object sender, EventArgs e)
         {
             string n = txt_numero.Text;
-            bool trovato = false; 
+            bool trovato = false;
             for (int i = 0; i < numero.Length; i++)
             {
                 if (numero[i] == n)
                 {
-                   
+
                     lbl_visualizza.Text = persone[i].cognome + " " + persone[i].nome + " + " + saldo[i];
-                    trovato = true; 
+                    trovato = true;
                 }
             }
             if (trovato == false)
@@ -94,7 +97,7 @@ namespace gestione_conti_correnti
                 {
                     lbl_visualizza.Text = numero[i] + " + " + saldo[i];
                     trovato = true;
-                    
+
                 }
             }
             if (trovato == false)
@@ -108,14 +111,14 @@ namespace gestione_conti_correnti
             bool trovato = false;
             for (int i = 0; i < saldo.Length; i++)
             {
-                    if (saldo[i] < 0)
+                if (saldo[i] < 0)
                 {
                     lbl_visualizza.Text += "I più poveri sono: " + persone[i].cognome + " " + persone[i].nome + "\n";
                     trovato = true;
                 }
 
             }
-           
+
         }
 
         private void btn_n4_Click(object sender, EventArgs e)
@@ -144,7 +147,7 @@ namespace gestione_conti_correnti
         private void btn_n5_Click(object sender, EventArgs e)
         {
             float media;
-            int somma= 0;
+            int somma = 0;
             for (int i = 0; i < saldo.Length; i++)
             {
                 somma += saldo[i];
@@ -155,7 +158,99 @@ namespace gestione_conti_correnti
 
         private void btn_n6_Click(object sender, EventArgs e)
         {
+            lbl_visualizza.Text = "";
 
+            for (int i = 0; i < saldo.Length; i++)
+            {
+                for (int j = i + 1; j < saldo.Length; j++)
+                {
+                    if (saldo[i] > saldo[j])
+                    {
+                        int testSaldo = saldo[i];
+                        saldo[i] = saldo[j];
+                        saldo[j] = testSaldo;
+
+                        identita testPersona = persone[i];
+                        persone[i] = persone[j];
+                        persone[j] = testPersona;
+
+                        string testNumero = numero[i];
+                        numero[i] = numero[j];
+                        numero[j] = testNumero;
+                    }
+                }
+                lbl_visualizza.Text += persone[i].cognome + "\n";
+            }
+        }
+
+        private void lbx_n1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            indice = lbx_n1.SelectedIndex; 
+
+            if (indice != -1)
+            {
+                txt_modifica_nome.Text = lbx_n1.SelectedItem.ToString();
+            }
+        }
+        private void lbx_n2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            indice = lbx_n2.SelectedIndex;
+
+            if (indice != -1)
+            {
+                txt_modifica_numero.Text = lbx_n1.SelectedItem.ToString();
+            }
+        }
+
+        private void lbx_n3_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            indice = lbx_n3.SelectedIndex;
+
+            if(indice != -1)
+            {
+                txt_modifica_saldo.Text = lbx_n1.SelectedItem.ToString();
+            }
+        }
+
+        private void btn_conferma_Click(object sender, EventArgs e)
+        {
+
+            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_nome.Text))
+            {
+                lbx_n1.Items[indice] = txt_modifica_nome.Text;
+            }
+            else
+            {
+                MessageBox.Show("Inserire una modifica.");
+            }
+        }
+
+        private void btn_conferma2_Click(object sender, EventArgs e)
+        {
+            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_numero.Text))
+            {
+                lbx_n2.Items[indice] = txt_modifica_numero.Text;
+            }
+            else
+            {
+                MessageBox.Show("Inserire una modifica.");
+            }
+        }
+
+        private void btn_conferma3_Click(object sender, EventArgs e)
+        {
+            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_saldo.Text))
+            {
+                lbx_n3.Items[indice] = txt_modifica_saldo.Text;
+            }
+            else
+            {
+                MessageBox.Show("Inserire una modifica.");
+            }
         }
     }
+
 }
+
+   
+
