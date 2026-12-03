@@ -33,6 +33,17 @@ namespace gestione_conti_correnti
         {
             InitializeComponent();
 
+            Color coloreAttivo = Color.FromArgb(0, 192, 192);
+            Color coloreDisattivo = Color.FromArgb(0, 85, 85);
+
+            btn_n1.FlatStyle = FlatStyle.Flat;
+            btn_n1.BackColor = coloreDisattivo;
+            btn_n1.Enabled = false;
+
+            btn_n2.FlatStyle = FlatStyle.Flat;
+            btn_n2.BackColor = coloreDisattivo;
+            btn_n2.Enabled = false;
+
             persone[0].cognome = "Rossi";
             persone[0].nome = "Mario";
 
@@ -109,16 +120,23 @@ namespace gestione_conti_correnti
 
         private void btn_n3_Click(object sender, EventArgs e)
         {
+            lbl_visualizza.Text = ""; 
             bool trovato = false;
+
             for (int i = 0; i < saldo.Length; i++)
             {
                 if (saldo[i] < 0)
                 {
-                    lbl_visualizza.Text += "I più poveri sono: " + persone[i].cognome + " " + persone[i].nome + "\n";
+                    lbl_visualizza.Text += persone[i].cognome + " " + persone[i].nome + Environment.NewLine;
                     trovato = true;
                 }
-
             }
+
+            if (!trovato)
+            {
+                lbl_visualizza.Text = "Nessuna persona con saldo negativo.";
+            }
+
 
         }
 
@@ -161,26 +179,31 @@ namespace gestione_conti_correnti
         {
             lbl_visualizza.Text = "";
 
-            for (int i = 0; i < saldo.Length; i++)
+            
+            int[] saldoOrdinato = (int[])saldo.Clone();
+            identita[] personeOrdinate = (identita[])persone.Clone();
+            string[] numeroOrdinato = (string[])numero.Clone();
+
+            for (int i = 0; i < saldoOrdinato.Length; i++)
             {
-                for (int j = i + 1; j < saldo.Length; j++)
+                for (int j = i + 1; j < saldoOrdinato.Length; j++)
                 {
-                    if (saldo[i] > saldo[j])
+                    if (saldoOrdinato[i] > saldoOrdinato[j])
                     {
-                        int testSaldo = saldo[i];
-                        saldo[i] = saldo[j];
-                        saldo[j] = testSaldo;
+                        int testSaldo = saldoOrdinato[i];
+                        saldoOrdinato[i] = saldoOrdinato[j];
+                        saldoOrdinato[j] = testSaldo;
 
-                        identita testPersona = persone[i];
-                        persone[i] = persone[j];
-                        persone[j] = testPersona;
+                        identita testPersona = personeOrdinate[i];
+                        personeOrdinate[i] = personeOrdinate[j];
+                        personeOrdinate[j] = testPersona;
 
-                        string testNumero = numero[i];
-                        numero[i] = numero[j];
-                        numero[j] = testNumero;
+                        string testNumero = numeroOrdinato[i];
+                        numeroOrdinato[i] = numeroOrdinato[j];
+                        numeroOrdinato[j] = testNumero;
                     }
                 }
-                lbl_visualizza.Text += persone[i].cognome + "\n";
+                lbl_visualizza.Text += personeOrdinate[i].cognome + "\n";
             }
         }
 
@@ -268,26 +291,38 @@ namespace gestione_conti_correnti
 
         private void btn_conferma3_Click(object sender, EventArgs e)
         {
-            if (indice != -1 && !string.IsNullOrEmpty(txt_modifica_saldo.Text))
-            {
-                int conto;
+            int idx = lbx_n3.SelectedIndex;
 
-                if (int.TryParse(txt_modifica_saldo.Text, out conto))
+            if (idx != -1 && !string.IsNullOrWhiteSpace(txt_modifica_saldo.Text))
+            {
+                if (int.TryParse(txt_modifica_saldo.Text.Trim(), out int conto))
                 {
-                    lbx_n3.Items[indice] = conto;
-                    saldo[indice] = conto;
+                    lbx_n3.Items[idx] = conto;
+                    saldo[idx] = conto;
                 }
                 else
                 {
                     MessageBox.Show("Puoi inserire solo numeri interi.");
                 }
-
-
             }
             else
             {
-                MessageBox.Show("Inserire una modifica.");
+                MessageBox.Show("Seleziona un saldo dalla lista e inserisci una modifica.");
             }
+        }
+
+        private void txt_numero_TextChanged(object sender, EventArgs e)
+        {
+            bool haTesto = !string.IsNullOrWhiteSpace(txt_numero.Text);
+            btn_n1.BackColor = haTesto ? Color.FromArgb(0, 192, 192) : Color.FromArgb(0, 85, 85);
+            btn_n1.Enabled = haTesto;
+        }
+
+        private void txt_nome_TextChanged(object sender, EventArgs e)
+        {
+            bool haTesto = !string.IsNullOrWhiteSpace(txt_nome.Text);
+            btn_n2.BackColor = haTesto ? Color.FromArgb(0, 192, 192) : Color.FromArgb(0, 85, 85);
+            btn_n2.Enabled = haTesto;
         }
     }
 
