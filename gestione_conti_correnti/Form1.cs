@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TreeView;
 
@@ -67,43 +68,43 @@ namespace gestione_conti_correnti
             }
             
         }
-        
+
         private void btn_n1_Click(object sender, EventArgs e)
         {
-            string n = txt_numero.Text;
-            bool trovato = false;
-            for (int i = 0; i < numero.Length; i++)
-            {
-                if (numero[i] == n)
+                string n = txt_numero.Text;
+                bool trovato = false;
+                for (int i = 0; i < numero.Length; i++)
                 {
+                    if (numero[i] == n)
+                    {
 
-                    lbl_visualizza.Text = persone[i].cognome + " " + persone[i].nome + " + " + saldo[i];
-                    trovato = true;
+                        lbl_visualizza.Text = persone[i].cognome + " " + persone[i].nome + " + " + saldo[i];
+                        trovato = true;
+                    }
                 }
-            }
-            if (trovato == false)
-            {
-                lbl_visualizza.Text = "Conto non trovato";
-            }
+                if (trovato == false)
+                {
+                    lbl_visualizza.Text = "Conto non trovato";
+                }
         }
-
         private void btn_n2_Click(object sender, EventArgs e)
         {
-            string n = txt_nome.Text;
-            bool trovato = false;
-            for (int i = 0; i < persone.Length; i++)
-            {
-                if (persone[i].cognome + " " + persone[i].nome == n)
+         
+                string n = txt_nome.Text;
+                bool trovato = false;
+                for (int i = 0; i < persone.Length; i++)
                 {
-                    lbl_visualizza.Text = numero[i] + " + " + saldo[i];
-                    trovato = true;
+                    if (persone[i].cognome + " " + persone[i].nome == n)
+                    {
+                        lbl_visualizza.Text = numero[i] + " + " + saldo[i];
+                        trovato = true;
 
+                    }
                 }
-            }
-            if (trovato == false)
-            {
-                lbl_visualizza.Text = "Cliente non trovato";
-            }
+                if (trovato == false)
+                {
+                    lbl_visualizza.Text = "Cliente non trovato";
+                }
         }
 
         private void btn_n3_Click(object sender, EventArgs e)
@@ -198,7 +199,7 @@ namespace gestione_conti_correnti
 
             if (indice != -1)
             {
-                txt_modifica_numero.Text = lbx_n1.SelectedItem.ToString();
+                txt_modifica_numero.Text = lbx_n2.SelectedItem.ToString();
             }
         }
 
@@ -208,40 +209,80 @@ namespace gestione_conti_correnti
 
             if(indice != -1)
             {
-                txt_modifica_saldo.Text = lbx_n1.SelectedItem.ToString();
+                txt_modifica_saldo.Text = lbx_n3.SelectedItem.ToString();
+               
             }
         }
 
         private void btn_conferma_Click(object sender, EventArgs e)
         {
 
-            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_nome.Text))
+            if (indice != -1 && !string.IsNullOrEmpty(txt_modifica_nome.Text))
             {
                 lbx_n1.Items[indice] = txt_modifica_nome.Text;
+                string[] parti = new string[2];
+                parti = txt_modifica_nome.Text.Split(' ');
+
+                if (parti.Length >= 2)
+                {
+                    persone[indice].cognome = parti[0];
+                    persone[indice].nome = parti[1];
+                }
             }
             else
             {
                 MessageBox.Show("Inserire una modifica.");
             }
+
         }
 
         private void btn_conferma2_Click(object sender, EventArgs e)
         {
-            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_numero.Text))
+            if (indice != -1 && !string.IsNullOrEmpty(txt_modifica_numero.Text))
             {
-                lbx_n2.Items[indice] = txt_modifica_numero.Text;
+                string testo = txt_modifica_numero.Text;
+
+                if (testo.Length !=5)
+                {
+                    MessageBox.Show("Inserire un numero da 6 cifre");
+                    return;
+                }
+
+                for (int i = 0; i < testo.Length; i++)
+                {
+                    if (!char.IsDigit(testo[i]))
+                    {
+                        MessageBox.Show("Puoi inserire solo numeri.");
+                        return;
+                    }
+                }
+
+                lbx_n2.Items[indice] = testo;
+                numero[indice] = testo;
             }
             else
             {
-                MessageBox.Show("Inserire una modifica.");
+                MessageBox.Show("Seleziona un conto e inserisci una modifica.");
             }
         }
 
         private void btn_conferma3_Click(object sender, EventArgs e)
         {
-            if (indice != -1 && !string.IsNullOrWhiteSpace(txt_modifica_saldo.Text))
+            if (indice != -1 && !string.IsNullOrEmpty(txt_modifica_saldo.Text))
             {
-                lbx_n3.Items[indice] = txt_modifica_saldo.Text;
+                int conto;
+
+                if (int.TryParse(txt_modifica_saldo.Text, out conto))
+                {
+                    lbx_n3.Items[indice] = conto;
+                    saldo[indice] = conto;
+                }
+                else
+                {
+                    MessageBox.Show("Puoi inserire solo numeri interi.");
+                }
+
+
             }
             else
             {

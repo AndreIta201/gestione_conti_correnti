@@ -36,7 +36,6 @@
             this.lbl_n3 = new System.Windows.Forms.Label();
             this.txt_nome = new System.Windows.Forms.TextBox();
             this.txt_numero = new System.Windows.Forms.TextBox();
-            this.txt_saldo = new System.Windows.Forms.TextBox();
             this.lbl_visualizza = new System.Windows.Forms.Label();
             this.lbl_n1 = new System.Windows.Forms.Label();
             this.btn_n3 = new System.Windows.Forms.Button();
@@ -57,43 +56,39 @@
             // 
             // lbx_n1
             // 
+            this.lbx_n1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.lbx_n1.FormattingEnabled = true;
-            this.lbx_n1.ItemHeight = 16;
-            this.lbx_n1.Location = new System.Drawing.Point(76, 46);
-            this.lbx_n1.Margin = new System.Windows.Forms.Padding(4);
+            this.lbx_n1.Location = new System.Drawing.Point(57, 37);
             this.lbx_n1.Name = "lbx_n1";
-            this.lbx_n1.Size = new System.Drawing.Size(159, 116);
+            this.lbx_n1.Size = new System.Drawing.Size(120, 95);
             this.lbx_n1.TabIndex = 0;
             this.lbx_n1.SelectedIndexChanged += new System.EventHandler(this.lbx_n1_SelectedIndexChanged);
             // 
             // lbx_n2
             // 
+            this.lbx_n2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.lbx_n2.FormattingEnabled = true;
-            this.lbx_n2.ItemHeight = 16;
-            this.lbx_n2.Location = new System.Drawing.Point(415, 46);
-            this.lbx_n2.Margin = new System.Windows.Forms.Padding(4);
+            this.lbx_n2.Location = new System.Drawing.Point(311, 37);
             this.lbx_n2.Name = "lbx_n2";
-            this.lbx_n2.Size = new System.Drawing.Size(159, 116);
+            this.lbx_n2.Size = new System.Drawing.Size(120, 95);
             this.lbx_n2.TabIndex = 1;
             this.lbx_n2.SelectedIndexChanged += new System.EventHandler(this.lbx_n2_SelectedIndexChanged);
             // 
             // lbx_n3
             // 
+            this.lbx_n3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.lbx_n3.FormattingEnabled = true;
-            this.lbx_n3.ItemHeight = 16;
-            this.lbx_n3.Location = new System.Drawing.Point(732, 46);
-            this.lbx_n3.Margin = new System.Windows.Forms.Padding(4);
+            this.lbx_n3.Location = new System.Drawing.Point(549, 37);
             this.lbx_n3.Name = "lbx_n3";
-            this.lbx_n3.Size = new System.Drawing.Size(159, 116);
+            this.lbx_n3.Size = new System.Drawing.Size(120, 95);
             this.lbx_n3.TabIndex = 2;
             this.lbx_n3.SelectedIndexChanged += new System.EventHandler(this.lbx_n3_SelectedIndexChanged);
             // 
             // btn_n1
             // 
-            this.btn_n1.Location = new System.Drawing.Point(138, 400);
-            this.btn_n1.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n1.Location = new System.Drawing.Point(104, 325);
             this.btn_n1.Name = "btn_n1";
-            this.btn_n1.Size = new System.Drawing.Size(231, 63);
+            this.btn_n1.Size = new System.Drawing.Size(173, 51);
             this.btn_n1.TabIndex = 3;
             this.btn_n1.Text = "visualizza\r\nNome e cognome+Saldo\r\ninserendo il Numero\r\n";
             this.btn_n1.UseVisualStyleBackColor = true;
@@ -102,73 +97,60 @@
             // lbl_n2
             // 
             this.lbl_n2.AutoSize = true;
-            this.lbl_n2.Location = new System.Drawing.Point(467, 11);
-            this.lbl_n2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_n2.Location = new System.Drawing.Point(350, 9);
             this.lbl_n2.Name = "lbl_n2";
-            this.lbl_n2.Size = new System.Drawing.Size(55, 16);
+            this.lbl_n2.Size = new System.Drawing.Size(44, 13);
             this.lbl_n2.TabIndex = 5;
             this.lbl_n2.Text = "Numero";
             // 
             // lbl_n3
             // 
             this.lbl_n3.AutoSize = true;
-            this.lbl_n3.Location = new System.Drawing.Point(848, 11);
-            this.lbl_n3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_n3.Location = new System.Drawing.Point(636, 9);
             this.lbl_n3.Name = "lbl_n3";
-            this.lbl_n3.Size = new System.Drawing.Size(43, 16);
+            this.lbl_n3.Size = new System.Drawing.Size(34, 13);
             this.lbl_n3.TabIndex = 6;
             this.lbl_n3.Text = "Saldo";
             // 
             // txt_nome
             // 
-            this.txt_nome.Location = new System.Drawing.Point(76, 185);
-            this.txt_nome.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_nome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.txt_nome.Location = new System.Drawing.Point(57, 150);
             this.txt_nome.Name = "txt_nome";
-            this.txt_nome.Size = new System.Drawing.Size(159, 22);
+            this.txt_nome.Size = new System.Drawing.Size(120, 20);
             this.txt_nome.TabIndex = 7;
             // 
             // txt_numero
             // 
-            this.txt_numero.Location = new System.Drawing.Point(416, 185);
-            this.txt_numero.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_numero.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.txt_numero.Location = new System.Drawing.Point(312, 150);
             this.txt_numero.Name = "txt_numero";
-            this.txt_numero.Size = new System.Drawing.Size(157, 22);
+            this.txt_numero.Size = new System.Drawing.Size(119, 20);
             this.txt_numero.TabIndex = 8;
-            // 
-            // txt_saldo
-            // 
-            this.txt_saldo.Location = new System.Drawing.Point(732, 185);
-            this.txt_saldo.Margin = new System.Windows.Forms.Padding(4);
-            this.txt_saldo.Name = "txt_saldo";
-            this.txt_saldo.Size = new System.Drawing.Size(159, 22);
-            this.txt_saldo.TabIndex = 9;
             // 
             // lbl_visualizza
             // 
             this.lbl_visualizza.AutoSize = true;
-            this.lbl_visualizza.Location = new System.Drawing.Point(459, 567);
-            this.lbl_visualizza.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_visualizza.Location = new System.Drawing.Point(344, 461);
             this.lbl_visualizza.Name = "lbl_visualizza";
-            this.lbl_visualizza.Size = new System.Drawing.Size(69, 16);
+            this.lbl_visualizza.Size = new System.Drawing.Size(56, 13);
             this.lbl_visualizza.TabIndex = 10;
             this.lbl_visualizza.Text = "*Risultato*";
             // 
             // lbl_n1
             // 
             this.lbl_n1.AutoSize = true;
-            this.lbl_n1.Location = new System.Drawing.Point(76, 11);
-            this.lbl_n1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_n1.Location = new System.Drawing.Point(57, 9);
             this.lbl_n1.Name = "lbl_n1";
-            this.lbl_n1.Size = new System.Drawing.Size(115, 16);
+            this.lbl_n1.Size = new System.Drawing.Size(91, 13);
             this.lbl_n1.TabIndex = 11;
             this.lbl_n1.Text = "Nome e cognome";
             // 
             // btn_n3
             // 
-            this.btn_n3.Location = new System.Drawing.Point(616, 400);
-            this.btn_n3.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n3.Location = new System.Drawing.Point(462, 325);
             this.btn_n3.Name = "btn_n3";
-            this.btn_n3.Size = new System.Drawing.Size(231, 63);
+            this.btn_n3.Size = new System.Drawing.Size(173, 51);
             this.btn_n3.TabIndex = 12;
             this.btn_n3.Text = "visualizza\r\nconto in rosso";
             this.btn_n3.UseVisualStyleBackColor = true;
@@ -176,10 +158,9 @@
             // 
             // btn_n2
             // 
-            this.btn_n2.Location = new System.Drawing.Point(377, 400);
-            this.btn_n2.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n2.Location = new System.Drawing.Point(283, 325);
             this.btn_n2.Name = "btn_n2";
-            this.btn_n2.Size = new System.Drawing.Size(231, 63);
+            this.btn_n2.Size = new System.Drawing.Size(173, 51);
             this.btn_n2.TabIndex = 13;
             this.btn_n2.Text = "visualizza\r\nNumero+Saldo\r\nInserendo il Nome\r\n";
             this.btn_n2.UseVisualStyleBackColor = true;
@@ -187,10 +168,9 @@
             // 
             // btn_n5
             // 
-            this.btn_n5.Location = new System.Drawing.Point(377, 470);
-            this.btn_n5.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n5.Location = new System.Drawing.Point(283, 382);
             this.btn_n5.Name = "btn_n5";
-            this.btn_n5.Size = new System.Drawing.Size(231, 63);
+            this.btn_n5.Size = new System.Drawing.Size(173, 51);
             this.btn_n5.TabIndex = 14;
             this.btn_n5.Text = "visualizza\r\nmedia dei saldi\r\n\r\n";
             this.btn_n5.UseVisualStyleBackColor = true;
@@ -198,10 +178,9 @@
             // 
             // btn_n4
             // 
-            this.btn_n4.Location = new System.Drawing.Point(138, 470);
-            this.btn_n4.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n4.Location = new System.Drawing.Point(104, 382);
             this.btn_n4.Name = "btn_n4";
-            this.btn_n4.Size = new System.Drawing.Size(231, 63);
+            this.btn_n4.Size = new System.Drawing.Size(173, 51);
             this.btn_n4.TabIndex = 15;
             this.btn_n4.Text = "visualizza\r\nNome del cliente più ricco";
             this.btn_n4.UseVisualStyleBackColor = true;
@@ -209,10 +188,9 @@
             // 
             // btn_n6
             // 
-            this.btn_n6.Location = new System.Drawing.Point(616, 470);
-            this.btn_n6.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_n6.Location = new System.Drawing.Point(462, 382);
             this.btn_n6.Name = "btn_n6";
-            this.btn_n6.Size = new System.Drawing.Size(231, 63);
+            this.btn_n6.Size = new System.Drawing.Size(173, 51);
             this.btn_n6.TabIndex = 16;
             this.btn_n6.Text = "visualizza \r\nelenco clienti";
             this.btn_n6.UseVisualStyleBackColor = true;
@@ -221,27 +199,24 @@
             // lbl_modifica1
             // 
             this.lbl_modifica1.AutoSize = true;
-            this.lbl_modifica1.Location = new System.Drawing.Point(76, 228);
-            this.lbl_modifica1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_modifica1.Location = new System.Drawing.Point(57, 185);
             this.lbl_modifica1.Name = "lbl_modifica1";
-            this.lbl_modifica1.Size = new System.Drawing.Size(113, 16);
+            this.lbl_modifica1.Size = new System.Drawing.Size(93, 13);
             this.lbl_modifica1.TabIndex = 17;
             this.lbl_modifica1.Text = "MODIFICA NOME";
             // 
             // txt_modifica_nome
             // 
-            this.txt_modifica_nome.Location = new System.Drawing.Point(76, 248);
-            this.txt_modifica_nome.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_modifica_nome.Location = new System.Drawing.Point(57, 202);
             this.txt_modifica_nome.Name = "txt_modifica_nome";
-            this.txt_modifica_nome.Size = new System.Drawing.Size(159, 22);
+            this.txt_modifica_nome.Size = new System.Drawing.Size(120, 20);
             this.txt_modifica_nome.TabIndex = 18;
             // 
             // btn_conferma
             // 
-            this.btn_conferma.Location = new System.Drawing.Point(76, 278);
-            this.btn_conferma.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_conferma.Location = new System.Drawing.Point(57, 226);
             this.btn_conferma.Name = "btn_conferma";
-            this.btn_conferma.Size = new System.Drawing.Size(100, 38);
+            this.btn_conferma.Size = new System.Drawing.Size(75, 31);
             this.btn_conferma.TabIndex = 19;
             this.btn_conferma.Text = "CONFERMA\r\n";
             this.btn_conferma.UseVisualStyleBackColor = true;
@@ -250,45 +225,40 @@
             // lbl_modifica2
             // 
             this.lbl_modifica2.AutoSize = true;
-            this.lbl_modifica2.Location = new System.Drawing.Point(428, 228);
-            this.lbl_modifica2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_modifica2.Location = new System.Drawing.Point(321, 185);
             this.lbl_modifica2.Name = "lbl_modifica2";
-            this.lbl_modifica2.Size = new System.Drawing.Size(133, 16);
+            this.lbl_modifica2.Size = new System.Drawing.Size(109, 13);
             this.lbl_modifica2.TabIndex = 20;
             this.lbl_modifica2.Text = "MODIFICA NUMERO";
             // 
             // lbl_modifica3
             // 
             this.lbl_modifica3.AutoSize = true;
-            this.lbl_modifica3.Location = new System.Drawing.Point(773, 228);
-            this.lbl_modifica3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbl_modifica3.Location = new System.Drawing.Point(580, 185);
             this.lbl_modifica3.Name = "lbl_modifica3";
-            this.lbl_modifica3.Size = new System.Drawing.Size(118, 16);
+            this.lbl_modifica3.Size = new System.Drawing.Size(97, 13);
             this.lbl_modifica3.TabIndex = 21;
             this.lbl_modifica3.Text = "MODIFICA SALDO";
             // 
             // txt_modifica_numero
             // 
-            this.txt_modifica_numero.Location = new System.Drawing.Point(415, 248);
-            this.txt_modifica_numero.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_modifica_numero.Location = new System.Drawing.Point(311, 202);
             this.txt_modifica_numero.Name = "txt_modifica_numero";
-            this.txt_modifica_numero.Size = new System.Drawing.Size(159, 22);
+            this.txt_modifica_numero.Size = new System.Drawing.Size(120, 20);
             this.txt_modifica_numero.TabIndex = 22;
             // 
             // txt_modifica_saldo
             // 
-            this.txt_modifica_saldo.Location = new System.Drawing.Point(732, 248);
-            this.txt_modifica_saldo.Margin = new System.Windows.Forms.Padding(4);
+            this.txt_modifica_saldo.Location = new System.Drawing.Point(549, 202);
             this.txt_modifica_saldo.Name = "txt_modifica_saldo";
-            this.txt_modifica_saldo.Size = new System.Drawing.Size(159, 22);
+            this.txt_modifica_saldo.Size = new System.Drawing.Size(120, 20);
             this.txt_modifica_saldo.TabIndex = 23;
             // 
             // btn_conferma2
             // 
-            this.btn_conferma2.Location = new System.Drawing.Point(444, 278);
-            this.btn_conferma2.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_conferma2.Location = new System.Drawing.Point(333, 226);
             this.btn_conferma2.Name = "btn_conferma2";
-            this.btn_conferma2.Size = new System.Drawing.Size(100, 38);
+            this.btn_conferma2.Size = new System.Drawing.Size(75, 31);
             this.btn_conferma2.TabIndex = 24;
             this.btn_conferma2.Text = "CONFERMA\r\n";
             this.btn_conferma2.UseVisualStyleBackColor = true;
@@ -296,10 +266,9 @@
             // 
             // btn_conferma3
             // 
-            this.btn_conferma3.Location = new System.Drawing.Point(791, 278);
-            this.btn_conferma3.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_conferma3.Location = new System.Drawing.Point(593, 226);
             this.btn_conferma3.Name = "btn_conferma3";
-            this.btn_conferma3.Size = new System.Drawing.Size(100, 38);
+            this.btn_conferma3.Size = new System.Drawing.Size(75, 31);
             this.btn_conferma3.TabIndex = 25;
             this.btn_conferma3.Text = "CONFERMA\r\n";
             this.btn_conferma3.UseVisualStyleBackColor = true;
@@ -307,9 +276,10 @@
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(992, 722);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.ClientSize = new System.Drawing.Size(744, 587);
             this.Controls.Add(this.btn_conferma3);
             this.Controls.Add(this.btn_conferma2);
             this.Controls.Add(this.txt_modifica_saldo);
@@ -326,7 +296,6 @@
             this.Controls.Add(this.btn_n3);
             this.Controls.Add(this.lbl_n1);
             this.Controls.Add(this.lbl_visualizza);
-            this.Controls.Add(this.txt_saldo);
             this.Controls.Add(this.txt_numero);
             this.Controls.Add(this.txt_nome);
             this.Controls.Add(this.lbl_n3);
@@ -335,7 +304,6 @@
             this.Controls.Add(this.lbx_n3);
             this.Controls.Add(this.lbx_n2);
             this.Controls.Add(this.lbx_n1);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -353,7 +321,6 @@
         private System.Windows.Forms.Label lbl_n3;
         private System.Windows.Forms.TextBox txt_nome;
         private System.Windows.Forms.TextBox txt_numero;
-        private System.Windows.Forms.TextBox txt_saldo;
         private System.Windows.Forms.Label lbl_visualizza;
         private System.Windows.Forms.Label lbl_n1;
         private System.Windows.Forms.Button btn_n3;
