@@ -82,7 +82,7 @@ namespace gestione_conti_correnti
 
         private void btn_n1_Click(object sender, EventArgs e)
         {
-                string n = txt_numero.Text;
+                string n = txt_numero.Text; 
                 bool trovato = false;
                 for (int i = 0; i < numero.Length; i++)
                 {
@@ -323,6 +323,14 @@ namespace gestione_conti_correnti
             bool haTesto = !string.IsNullOrWhiteSpace(txt_nome.Text);
             btn_n2.BackColor = haTesto ? Color.FromArgb(0, 192, 192) : Color.FromArgb(0, 85, 85);
             btn_n2.Enabled = haTesto;
+        }
+
+        private void btn_pietro_Click(object sender, EventArgs e)
+        {
+            Form_schermata_scelta f2 = new Form_schermata_scelta();
+            this.Hide();
+            f2.ShowDialog();
+            this.Show();
         }
     }
 

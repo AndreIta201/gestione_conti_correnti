@@ -56,6 +56,7 @@
             this.lbl_descrizione2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.btn_pietro = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lbx_n1
@@ -99,9 +100,6 @@
             // 
             // btn_n1
             // 
-            this.btn_n1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_n1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.btn_n1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_n1.Location = new System.Drawing.Point(173, 400);
@@ -384,12 +382,26 @@
             this.label2.TabIndex = 29;
             this.label2.Text = "Inserire il Nome:";
             // 
+            // btn_pietro
+            // 
+            this.btn_pietro.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btn_pietro.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_pietro.Location = new System.Drawing.Point(14, 661);
+            this.btn_pietro.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
+            this.btn_pietro.Name = "btn_pietro";
+            this.btn_pietro.Size = new System.Drawing.Size(125, 48);
+            this.btn_pietro.TabIndex = 30;
+            this.btn_pietro.Text = "Torna indetro";
+            this.btn_pietro.UseVisualStyleBackColor = false;
+            this.btn_pietro.Click += new System.EventHandler(this.btn_pietro_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(1240, 722);
+            this.Controls.Add(this.btn_pietro);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lbl_descrizione2);
@@ -423,7 +435,6 @@
             this.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.Name = "Form1";
             this.Text = "Form1";
-            
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -459,6 +470,7 @@
         private System.Windows.Forms.Label lbl_descrizione2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Button btn_pietro;
     }
 }
 
